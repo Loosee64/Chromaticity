@@ -4,15 +4,13 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private Rigidbody rb;
-    [SerializeField] private Vector3 velocity;
+    private Rigidbody rb;
+    private Vector3 velocity;
     [SerializeField] private float speed;
 
     [SerializeField] InputActionReference move;
-    InputActionMap inputActions;
     private Vector3 movementInput;
-
-    private Vector3 NormalVector;
+    private Vector3 hitNormal;
 
     private void Start()
     {
@@ -22,33 +20,37 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        FindSurface();
-
-        movementInput = new Vector3(move.action.ReadValue<Vector2>().x, 0f, move.action.ReadValue<Vector2>().y);
+        FindSurfaceNormal();
+        RotateToSurface();
         MovePlayer();
     }
 
     void MovePlayer()
     {
+        movementInput = new Vector3(move.action.ReadValue<Vector2>().x, 0f, move.action.ReadValue<Vector2>().y);
         velocity = movementInput * speed;
 
-        velocity.x *= NormalVector.x;
-        velocity.y *= NormalVector.y;
-        velocity.z *= NormalVector.z;
+        velocity = transform.TransformDirection(velocity);
 
-        rb.AddForce(velocity, ForceMode.VelocityChange);
+        Vector3 projectedVelocity = Vector3.ProjectOnPlane(velocity, hitNormal.normalized);
+
+        rb.AddForce(projectedVelocity, ForceMode.VelocityChange);
     }
 
-    void FindSurface()
+    void RotateToSurface()
+    {
+        Quaternion rotation = Quaternion.FromToRotation(transform.up, hitNormal) * transform.rotation;
+        transform.rotation = rotation;
+    }
+
+    void FindSurfaceNormal()
     {
         RaycastHit hit;
 
-        if (Physics.Raycast(transform.position, transform.forward, out hit))
+        if (Physics.Raycast(transform.position, -transform.up, out hit))
         {
-            Vector3 norm = hit.transform.position + (hit.normal * 20);
-            transform.LookAt(hit.transform);
-            transform.SetPositionAndRotation(norm, transform.rotation);
-            NormalVector = hit.normal;
+            hitNormal = hit.normal;
+            transform.position = hit.point + hitNormal;
         }
     }
 
