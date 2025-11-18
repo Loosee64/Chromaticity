@@ -264,11 +264,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6904c351e5905224c959ef507a367f70, type: 3}
---- !u!4 &1282828052 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4759985557089447695, guid: 6904c351e5905224c959ef507a367f70, type: 3}
-  m_PrefabInstance: {fileID: 1004996857}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1348394547
 GameObject:
   m_ObjectHideFlags: 0
@@ -376,7 +371,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   positionReference: {fileID: 2014356342}
-  playerPos: {fileID: 1282828052}
 --- !u!114 &1348394552
 MonoBehaviour:
   m_ObjectHideFlags: 0

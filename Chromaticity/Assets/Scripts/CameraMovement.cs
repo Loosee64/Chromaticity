@@ -3,7 +3,6 @@ using UnityEngine;
 public class CameraMovement : MonoBehaviour
 {
     [SerializeField] Transform positionReference;
-    [SerializeField] Transform playerPos;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,7 +14,5 @@ public class CameraMovement : MonoBehaviour
     void Update()
     {
         transform.position = positionReference.position;
-        transform.rotation = positionReference.rotation;
-        transform.LookAt(playerPos);
     }
 }

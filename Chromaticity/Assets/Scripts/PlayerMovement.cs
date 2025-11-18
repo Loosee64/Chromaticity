@@ -20,8 +20,8 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        FindSurfaceNormal();
-        RotateToSurface();
+        SurfaceStick.GetNormalAndPlace(transform, out hitNormal);
+        SurfaceStick.RotateToSurface(transform, hitNormal);
         MovePlayer();
     }
 
@@ -36,22 +36,4 @@ public class PlayerMovement : MonoBehaviour
 
         rb.AddForce(projectedVelocity, ForceMode.VelocityChange);
     }
-
-    void RotateToSurface()
-    {
-        Quaternion rotation = Quaternion.FromToRotation(transform.up, hitNormal) * transform.rotation;
-        transform.rotation = rotation;
-    }
-
-    void FindSurfaceNormal()
-    {
-        RaycastHit hit;
-
-        if (Physics.Raycast(transform.position, -transform.up, out hit))
-        {
-            hitNormal = hit.normal;
-            transform.position = hit.point + hitNormal;
-        }
-    }
-
 }
