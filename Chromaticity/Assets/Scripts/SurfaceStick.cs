@@ -8,14 +8,14 @@ public static class SurfaceStick
         transform.rotation = rotation;
     }
 
-    public static void GetNormalAndPlace(Transform transform, out Vector3 hitNormal)
+    public static void GetNormalAndPlace(Transform transform, out Vector3 hitNormal, float offset = 1)
     {
         RaycastHit hit;
 
         if (Physics.Raycast(transform.position, -transform.up, out hit))
         {
             hitNormal = hit.normal;
-            transform.position = hit.point + hitNormal;
+            transform.position = hit.point + (hitNormal * offset);
         }
         else
         {
