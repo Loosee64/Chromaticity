@@ -1037,7 +1037,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4759985557089447695, guid: 6904c351e5905224c959ef507a367f70, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 200
+      value: 190
       objectReference: {fileID: 0}
     - target: {fileID: 4759985557089447695, guid: 6904c351e5905224c959ef507a367f70, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1074,6 +1074,22 @@ PrefabInstance:
     - target: {fileID: 7574519977294457991, guid: 6904c351e5905224c959ef507a367f70, type: 3}
       propertyPath: speed
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7574519977294457991, guid: 6904c351e5905224c959ef507a367f70, type: 3}
+      propertyPath: moveSpeed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7574519977294457991, guid: 6904c351e5905224c959ef507a367f70, type: 3}
+      propertyPath: turnSpeed
+      value: 750
+      objectReference: {fileID: 0}
+    - target: {fileID: 7574519977294457991, guid: 6904c351e5905224c959ef507a367f70, type: 3}
+      propertyPath: planetCenter
+      value: 
+      objectReference: {fileID: 749081396}
+    - target: {fileID: 7574519977294457991, guid: 6904c351e5905224c959ef507a367f70, type: 3}
+      propertyPath: groundStickForce
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

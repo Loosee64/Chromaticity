@@ -23,37 +23,8 @@ public static class SurfaceStick
         }
     }
 
-    public static void GetNormalAndPlaceInDirection(Transform transform, out Vector3 hitNormal, Transform direction, float offset = 1)
+    public static bool TryGetSurface(Vector3 origin, Vector3 up, out RaycastHit hit, float distance = 2f)
     {
-        RaycastHit hit;
-
-        Vector3 directionVec = transform.position - direction.position;
-
-        if (Physics.Raycast(transform.position, directionVec, out hit))
-        {
-            hitNormal = hit.normal;
-            transform.position = hit.point + (hitNormal * offset);
-        }
-        else
-        {
-            hitNormal = Vector3.zero;
-        }
-    }
-
-    public static void PlaceOnSurface(Transform transform, float amountAboveSurface = 0f)
-    {
-        RaycastHit hit;
-
-        if (Physics.Raycast(transform.position, -transform.up, out hit))
-        {
-            transform.position = hit.point + hit.normal;
-        }
-    }
-
-    public static Vector3 GetHitPoint(Transform transform)
-    {
-        RaycastHit hit;
-        Physics.Raycast(transform.position, -transform.up, out hit);
-        return hit.point;
+        return Physics.Raycast(origin, -up, out hit, distance);
     }
 }

@@ -6,10 +6,12 @@ public class PlayerMovement : MonoBehaviour
 {
     private Rigidbody rb;
     private Vector3 velocity;
-    [SerializeField] private float speed;
+    [SerializeField] private float moveSpeed;
+    [SerializeField] private float turnSpeed;
 
     [SerializeField] InputActionReference move;
-    private Vector3 movementInput;
+    [SerializeField] float surfaceOffset;
+    private Vector3 moveInput;
     private Vector3 hitNormal;
 
     private void Start()
@@ -20,22 +22,34 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        SurfaceStick.GetNormalAndPlace(transform, out hitNormal);
-        SurfaceStick.RotateToSurface(transform, hitNormal);
+        moveInput = move.action.ReadValue<Vector2>();
+    }
+
+    private void FixedUpdate()
+    {
+        if (SurfaceStick.TryGetSurface(transform.position, transform.up, out RaycastHit hit))
+        {
+            Vector3 targetPosition = hit.point + hit.normal * surfaceOffset;
+            rb.MovePosition(targetPosition);
+
+            Quaternion targetRotation = Quaternion.FromToRotation(transform.up, hit.normal) * transform.rotation;
+            rb.MoveRotation(targetRotation);
+
+            hitNormal = hit.normal;
+        }
+
+        // Move player based on input
         MovePlayer();
     }
 
     void MovePlayer()
     {
-        movementInput = new Vector3(0f, 0f, move.action.ReadValue<Vector2>().y);
-        velocity = movementInput * speed;
+        Vector3 forwardMovement = transform.forward * moveInput.y * moveSpeed;
+        Vector3 planarMovement = Vector3.ProjectOnPlane(forwardMovement, hitNormal);
 
-        transform.Rotate(0f, speed * move.action.ReadValue<Vector2>().x, 0f, Space.Self);
+        rb.MovePosition(rb.position + planarMovement * Time.fixedDeltaTime);
 
-        velocity = transform.TransformDirection(velocity);
-
-        Vector3 projectedVelocity = Vector3.ProjectOnPlane(velocity, hitNormal.normalized);
-
-        rb.AddForce(projectedVelocity, ForceMode.VelocityChange);
+        // Optional: turning
+        rb.MoveRotation(rb.rotation * Quaternion.Euler(0f, moveInput.x * turnSpeed * Time.fixedDeltaTime, 0f));
     }
 }
