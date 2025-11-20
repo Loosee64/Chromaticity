@@ -27,8 +27,10 @@ public class PlayerMovement : MonoBehaviour
 
     void MovePlayer()
     {
-        movementInput = new Vector3(move.action.ReadValue<Vector2>().x, 0f, move.action.ReadValue<Vector2>().y);
+        movementInput = new Vector3(0f, 0f, move.action.ReadValue<Vector2>().y);
         velocity = movementInput * speed;
+
+        transform.Rotate(0f, speed * move.action.ReadValue<Vector2>().x, 0f, Space.Self);
 
         velocity = transform.TransformDirection(velocity);
 
