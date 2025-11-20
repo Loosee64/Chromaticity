@@ -27,29 +27,34 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        Vector3 finalPosition = rb.position;
+        Quaternion finalRotation = rb.rotation;
+
         if (SurfaceStick.TryGetSurface(transform.position, transform.up, out RaycastHit hit))
         {
+            // Stick position
             Vector3 targetPosition = hit.point + hit.normal * surfaceOffset;
-            rb.MovePosition(targetPosition);
+            finalPosition = targetPosition;
 
             Quaternion targetRotation = Quaternion.FromToRotation(transform.up, hit.normal) * transform.rotation;
-            rb.MoveRotation(targetRotation);
+            finalRotation = targetRotation;
 
             hitNormal = hit.normal;
         }
 
         // Move player based on input
-        MovePlayer();
+        MovePlayer(finalPosition, finalRotation);
     }
 
-    void MovePlayer()
+    void MovePlayer(Vector3 finalPosition, Quaternion finalRotation)
     {
         Vector3 forwardMovement = transform.forward * moveInput.y * moveSpeed;
         Vector3 planarMovement = Vector3.ProjectOnPlane(forwardMovement, hitNormal);
+        finalPosition += planarMovement * Time.fixedDeltaTime;
 
-        rb.MovePosition(rb.position + planarMovement * Time.fixedDeltaTime);
+        finalRotation *= Quaternion.Euler(0f, moveInput.x * turnSpeed * Time.fixedDeltaTime, 0f);
 
-        // Optional: turning
-        rb.MoveRotation(rb.rotation * Quaternion.Euler(0f, moveInput.x * turnSpeed * Time.fixedDeltaTime, 0f));
+        rb.MovePosition(finalPosition);
+        rb.MoveRotation(finalRotation);
     }
 }
