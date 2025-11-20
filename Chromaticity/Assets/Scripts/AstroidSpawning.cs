@@ -11,14 +11,14 @@ public class AstroidSpawning : MonoBehaviour
     public float maxDistance;
 
 
-    private void OnEnable()
+    private void Awake()
     {
         StartCoroutine(Spawning());
     }
 
     IEnumerator Spawning()
     {
-        while (true)
+        while (!astroidPool.IsEmpty())
         {
             Vector3 dir = Random.insideUnitSphere.normalized;
             float dist = Random.Range(minDistance, maxDistance);
@@ -32,5 +32,9 @@ public class AstroidSpawning : MonoBehaviour
 
             yield return new WaitForSeconds(timeBetweenSpawns);
         }
+
+        yield return null;
+        // Call again till astroidPool has astroids
+        StartCoroutine(Spawning());
     }
 }

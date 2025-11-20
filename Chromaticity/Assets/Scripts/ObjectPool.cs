@@ -4,15 +4,20 @@ using UnityEngine;
 public class ObjectPool : MonoBehaviour
 {
     public GameObject objPrefab;
-    private List<GameObject> objPool = new List<GameObject>();
+    [SerializeField] private List<GameObject> objPool = new List<GameObject>();
     public int poolSize = 50;
 
-    void Awake()
+    private void Start()
     {
         for (int i = 0; i < poolSize; i++)
         {
             objPool.Add(Instantiate(objPrefab, transform));
         }
+    }
+
+    public bool IsEmpty()
+    {
+        return objPool.Count <= 0;
     }
 
     public GameObject RequestObject()
