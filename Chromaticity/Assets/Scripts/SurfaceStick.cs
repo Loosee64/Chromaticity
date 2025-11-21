@@ -23,8 +23,8 @@ public static class SurfaceStick
         }
     }
 
-    public static bool TryGetSurface(Vector3 origin, Vector3 up, out RaycastHit hit, float distance = 2f)
+    public static bool TryGetSurface(Vector3 origin, Vector3 dir, out RaycastHit hit, float distance = 2f)
     {
-        return Physics.Raycast(origin, -up, out hit, distance);
+        return Physics.Raycast(origin, -dir, out hit, distance);
     }
 }

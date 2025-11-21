@@ -14,6 +14,7 @@ public class AstroidMovement : MonoBehaviour
     {
         transform.position = pos;
         direction = dir;
+        transform.LookAt(direction);
 
         gameObject.SetActive(true);
     }

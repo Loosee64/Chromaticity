@@ -5,7 +5,9 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     private Rigidbody rb;
-    private Vector3 velocity;
+
+    [SerializeField] Transform worldCenter;
+
     [SerializeField] private float moveSpeed;
     [SerializeField] private float turnSpeed;
 
@@ -27,15 +29,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Vector3 finalPosition = rb.position;
         Quaternion finalRotation = rb.rotation;
 
-        if (SurfaceStick.TryGetSurface(transform.position, transform.up, out RaycastHit hit))
-        {
-            // Stick position
-            Vector3 targetPosition = hit.point + hit.normal * surfaceOffset;
-            finalPosition = targetPosition;
+        Vector3 dirToCenter = transform.position - worldCenter.position;
 
+        if (SurfaceStick.TryGetSurface(transform.position, dirToCenter, out RaycastHit hit, 10))
+        {
+            // Rotate to be parrelel to surface
             Quaternion targetRotation = Quaternion.FromToRotation(transform.up, hit.normal) * transform.rotation;
             finalRotation = targetRotation;
 
@@ -43,14 +43,16 @@ public class PlayerMovement : MonoBehaviour
         }
 
         // Move player based on input
-        MovePlayer(finalPosition, finalRotation);
+        MovePlayer(finalRotation);
     }
 
-    void MovePlayer(Vector3 finalPosition, Quaternion finalRotation)
+    void MovePlayer(Quaternion finalRotation)
     {
+        Vector3 finalPosition = rb.position;
         Vector3 forwardMovement = transform.forward * moveInput.y * moveSpeed;
-        Vector3 planarMovement = Vector3.ProjectOnPlane(forwardMovement, hitNormal);
-        finalPosition += planarMovement * Time.fixedDeltaTime;
+        //Vector3 planarMovement = Vector3.ProjectOnPlane(forwardMovement, hitNormal);
+        //finalPosition += planarMovement * Time.fixedDeltaTime;
+        finalPosition += forwardMovement * Time.fixedDeltaTime;
 
         finalRotation *= Quaternion.Euler(0f, moveInput.x * turnSpeed * Time.fixedDeltaTime, 0f);
 
