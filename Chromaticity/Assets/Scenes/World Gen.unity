@@ -449,7 +449,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   worldCenter: {fileID: 749081396}
   astroidPool: {fileID: 333368065}
-  timeBetweenSpawns: 0.5
+  timeBetweenSpawns: 0.25
   minDistance: 100
   maxDistance: 120
 --- !u!114 &333368065
@@ -465,7 +465,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objPrefab: {fileID: 7528651057072262909, guid: f3730dfd05ee1584a8f17e907f8abcef, type: 3}
-  poolSize: 50
+  objPool: []
+  poolSize: 100
 --- !u!1 &421933417
 GameObject:
   m_ObjectHideFlags: 0
@@ -1083,6 +1084,10 @@ PrefabInstance:
       propertyPath: turnSpeed
       value: 750
       objectReference: {fileID: 0}
+    - target: {fileID: 7574519977294457991, guid: 6904c351e5905224c959ef507a367f70, type: 3}
+      propertyPath: worldCenter
+      value: 
+      objectReference: {fileID: 749081396}
     - target: {fileID: 7574519977294457991, guid: 6904c351e5905224c959ef507a367f70, type: 3}
       propertyPath: planetCenter
       value: 

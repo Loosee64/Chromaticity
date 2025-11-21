@@ -19,7 +19,11 @@ public class CollisionTerraformer : Terraformer
 
     public override void Edit()
     {
-        float densityChange = (breaking == true) ? -terraformAmount : terraformAmount;
+        float densityChange = terraformAmount;
+        if (breaking)
+        {
+            densityChange *= -1;
+        }
         float radiusSq = editRadius * editRadius;
 
         computeEditting.SetFloat("radius", editRadius);
