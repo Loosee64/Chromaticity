@@ -17,6 +17,9 @@
         },
         {
             "m_Id": "dbab840e73ef4d3b93470c76fab3237b"
+        },
+        {
+            "m_Id": "907ae885336e409096f4d957937495a7"
         }
     ],
     "m_Keywords": [],
@@ -95,6 +98,9 @@
         },
         {
             "m_Id": "54c6488f61c8408ba214054d7024857a"
+        },
+        {
+            "m_Id": "829636bf2b4f4d7c83cfa7e00e84d9ba"
         }
     ],
     "m_GroupDatas": [],
@@ -166,6 +172,20 @@
             "m_InputSlot": {
                 "m_Node": {
                     "m_Id": "188c3d3b6bab44d8be02fb3e141cd5e6"
+                },
+                "m_SlotId": 2
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "829636bf2b4f4d7c83cfa7e00e84d9ba"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "b23c33c8213440bf81d95014c8e1a985"
                 },
                 "m_SlotId": 2
             }
@@ -590,6 +610,21 @@
         "y": 0.0,
         "z": 0.0
     },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
+    "m_ObjectId": "2369fc7e2099420d93cf0e1e3baff0ba",
+    "m_Id": 0,
+    "m_DisplayName": "Fresel Amount",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Out",
+    "m_StageCapability": 3,
+    "m_Value": 0.0,
+    "m_DefaultValue": 0.0,
     "m_Labels": []
 }
 
@@ -1234,6 +1269,42 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
+    "m_ObjectId": "829636bf2b4f4d7c83cfa7e00e84d9ba",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Property",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": -819.9999389648438,
+            "y": 403.9999694824219,
+            "width": 151.0,
+            "height": 34.0
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "2369fc7e2099420d93cf0e1e3baff0ba"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_Property": {
+        "m_Id": "907ae885336e409096f4d957937495a7"
+    }
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
     "m_ObjectId": "82dbb1dde19e497481b1f43037787fcc",
     "m_Id": 2,
@@ -1253,6 +1324,34 @@
         "y": 0.0,
         "z": 0.0,
         "w": 0.0
+    }
+}
+
+{
+    "m_SGVersion": 1,
+    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
+    "m_ObjectId": "907ae885336e409096f4d957937495a7",
+    "m_Guid": {
+        "m_GuidSerialized": "101f721f-d5aa-41f6-83bb-45055bbe5e43"
+    },
+    "m_Name": "Fresel Amount",
+    "m_DefaultRefNameVersion": 1,
+    "m_RefNameGeneratedByDisplayName": "Fresel Amount",
+    "m_DefaultReferenceName": "_Fresel_Amount",
+    "m_OverrideReferenceName": "",
+    "m_GeneratePropertyBlock": true,
+    "m_UseCustomSlotLabel": false,
+    "m_CustomSlotLabel": "",
+    "m_DismissedVersion": 0,
+    "m_Precision": 0,
+    "overrideHLSLDeclaration": false,
+    "hlslDeclarationOverride": 0,
+    "m_Hidden": false,
+    "m_Value": 2.0,
+    "m_FloatType": 0,
+    "m_RangeValues": {
+        "x": 0.0,
+        "y": 1.0
     }
 }
 
@@ -1810,6 +1909,9 @@
         },
         {
             "m_Id": "dbab840e73ef4d3b93470c76fab3237b"
+        },
+        {
+            "m_Id": "907ae885336e409096f4d957937495a7"
         }
     ]
 }
