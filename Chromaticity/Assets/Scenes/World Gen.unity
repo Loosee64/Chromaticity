@@ -449,7 +449,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   worldCenter: {fileID: 749081396}
   astroidPool: {fileID: 333368065}
-  timeBetweenSpawns: 0.25
+  timeBetweenSpawns: 0.2
   minDistance: 100
   maxDistance: 120
 --- !u!114 &333368065
@@ -465,8 +465,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objPrefab: {fileID: 7528651057072262909, guid: f3730dfd05ee1584a8f17e907f8abcef, type: 3}
-  objPool: []
-  poolSize: 100
+  poolSize: 200
 --- !u!1 &421933417
 GameObject:
   m_ObjectHideFlags: 0
@@ -2067,7 +2066,7 @@ MonoBehaviour:
   densityGenerator: {fileID: 80750660}
   worldBounds: {x: 10, y: 10, z: 10}
   chunkHolder: {fileID: 528152304}
-  material: {fileID: 2100000, guid: 3a062590d76cb3e428abddd262120e58, type: 2}
+  material: {fileID: 2100000, guid: d99c8f257a8e5a5418d26a27249e11e0, type: 2}
   surfaceLevel: 0
   boundsSize: 25
   offset: {x: 0, y: 0, z: 0}
