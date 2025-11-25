@@ -6,6 +6,8 @@ public class EnemyMovement : MonoBehaviour
     private Rigidbody rb;
     private Vector3 velocity;
     [SerializeField] private float speed;
+    [SerializeField] Transform worldCenter;
+    [SerializeField] float minDistance;
 
     private Vector3 hitNormal;
 
@@ -18,29 +20,43 @@ public class EnemyMovement : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
-        SurfaceStick.GetNormalAndPlace(transform, out hitNormal);
-        SurfaceStick.RotateToSurface(transform, hitNormal);
-        MoveEnemy();
+        Quaternion finalRotation = rb.rotation;
+
+        Vector3 dirToCenter = transform.position - worldCenter.position;
+
+        if (SurfaceStick.TryGetSurface(transform.position, dirToCenter, out RaycastHit hit, 20))
+        {
+            // Rotate to be parrelel to surface
+            Quaternion targetRotation = Quaternion.FromToRotation(transform.up, hit.normal) * transform.rotation;
+            finalRotation = targetRotation;
+
+            hitNormal = hit.normal;
+        }
+
+        // Move player based on input
+        MoveEnemy(finalRotation);
     }
 
-    void MoveEnemy()
+    void MoveEnemy(Quaternion finalRotation)
     {
-        Vector3 direction = playerTransform.position - transform.position;
-        direction = Vector3.Normalize(direction);
+        Vector3 distance = transform.position - playerTransform.position;
 
-        velocity.x = direction.x * speed;
-        velocity.y = direction.y * speed;
-        velocity.z = direction.z * speed;
+        float magnitude = distance.sqrMagnitude;
 
-        Debug.Log(direction);
+        if (minDistance < magnitude)
+        {
+            Vector3 finalPosition = rb.position;
+            Vector3 forwardMovement = playerTransform.position - transform.position;
+            finalPosition += forwardMovement * Time.fixedDeltaTime;
 
-        velocity = transform.TransformDirection(velocity); // Look into
+            finalRotation *= Quaternion.Euler(0f, 0f, 0f);
 
-        Vector3 projectedVelocity = Vector3.ProjectOnPlane(velocity, hitNormal.normalized);
-
-        rb.AddForce(projectedVelocity, ForceMode.VelocityChange);
+            rb.MovePosition(finalPosition);
+            rb.MoveRotation(finalRotation);
+        }
+        
     }
 
 }

@@ -465,6 +465,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objPrefab: {fileID: 7528651057072262909, guid: f3730dfd05ee1584a8f17e907f8abcef, type: 3}
+  objPool: []
   poolSize: 50
 --- !u!1 &421933417
 GameObject:
@@ -1083,6 +1084,10 @@ PrefabInstance:
       propertyPath: turnSpeed
       value: 750
       objectReference: {fileID: 0}
+    - target: {fileID: 7574519977294457991, guid: 6904c351e5905224c959ef507a367f70, type: 3}
+      propertyPath: worldCenter
+      value: 
+      objectReference: {fileID: 749081396}
     - target: {fileID: 7574519977294457991, guid: 6904c351e5905224c959ef507a367f70, type: 3}
       propertyPath: planetCenter
       value: 
@@ -2157,6 +2162,79 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2101139683}
   m_CullTransparentMesh: 1
+--- !u!1001 &5710109715736542346
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 16572750584480693, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 16572750584480693, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 190
+      objectReference: {fileID: 0}
+    - target: {fileID: 16572750584480693, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 102.502
+      objectReference: {fileID: 0}
+    - target: {fileID: 16572750584480693, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 16572750584480693, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 16572750584480693, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 16572750584480693, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 16572750584480693, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 16572750584480693, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 16572750584480693, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 619236403917309852, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: fireRate
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 619236403917309852, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: playerTransform
+      value: 
+      objectReference: {fileID: 1103020759}
+    - target: {fileID: 1301654916658270551, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: worldCenter
+      value: 
+      objectReference: {fileID: 749081396}
+    - target: {fileID: 1301654916658270551, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: playerTransform
+      value: 
+      objectReference: {fileID: 1103020759}
+    - target: {fileID: 1359090202943750139, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+      propertyPath: m_Name
+      value: Enemy
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2171,3 +2249,4 @@ SceneRoots:
   - {fileID: 821007218}
   - {fileID: 1147445821}
   - {fileID: 333368063}
+  - {fileID: 5710109715736542346}
