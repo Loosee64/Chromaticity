@@ -33,7 +33,7 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 dirToCenter = transform.position - worldCenter.position;
 
-        if (SurfaceStick.TryGetSurface(transform.position, dirToCenter, out RaycastHit hit, 20))
+        if (SurfaceStick.TryGetSurface(transform.position, dirToCenter, out RaycastHit hit, 15))
         {
             // Rotate to be parrelel to surface
             Quaternion targetRotation = Quaternion.FromToRotation(transform.up, hit.normal) * transform.rotation;

@@ -4,7 +4,7 @@ using UnityEngine;
 public class ObjectPool : MonoBehaviour
 {
     public GameObject objPrefab;
-    [SerializeField] private List<GameObject> objPool = new List<GameObject>();
+    private List<GameObject> objPool = new List<GameObject>();
     public int poolSize = 50;
 
     private void Start()

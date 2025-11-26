@@ -8,6 +8,8 @@ public class CollisionTerraformer : Terraformer
     public float editRadius;
     Rigidbody rb;
 
+    public ParticleSystem explosion;
+
     public float terraformAmount = 0.1f;
 
     private void Awake()
@@ -19,7 +21,11 @@ public class CollisionTerraformer : Terraformer
 
     public override void Edit()
     {
-        float densityChange = (breaking == true) ? -terraformAmount : terraformAmount;
+        float densityChange = terraformAmount;
+        if (breaking)
+        {
+            densityChange *= -1;
+        }
         float radiusSq = editRadius * editRadius;
 
         computeEditting.SetFloat("radius", editRadius);
@@ -32,6 +38,13 @@ public class CollisionTerraformer : Terraformer
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (explosion != null)
+        {
+            explosion.transform.parent = null;
+            explosion.transform.position = transform.position;
+            explosion.Play();
+        }
+
         Edit();
         gameObject.SetActive(false);
     }
