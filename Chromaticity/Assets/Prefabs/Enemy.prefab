@@ -16,9 +16,9 @@ GameObject:
   - component: {fileID: 2335498359347574371}
   - component: {fileID: 619236403917309852}
   - component: {fileID: 1139041774587810780}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -167,7 +167,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b10b33b8ab7ad74484f01fb5a236d6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerTransform: {fileID: 0}
   range: 15
+  fireRate: 0
 --- !u!114 &1139041774587810780
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181,5 +183,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objPrefab: {fileID: 4796227218341503330, guid: 81f9d55e013b77e4686130387e684b7c, type: 3}
-  objPool: []
   poolSize: 5

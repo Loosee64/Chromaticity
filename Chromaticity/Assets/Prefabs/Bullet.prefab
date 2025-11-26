@@ -123,8 +123,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8fca6cc1a0066146a696520e63c98f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 2
-  upTime: 2
+  speed: 20
+  upTime: 0.5
   decayTime: 10
 --- !u!54 &2859590098134404288
 Rigidbody:
@@ -168,4 +168,5 @@ MonoBehaviour:
   breaking: 1
   computeEditting: {fileID: 7200000, guid: aade72574ae0e364193e7758d14053f8, type: 3}
   editRadius: 2.5
+  explosion: {fileID: 0}
   terraformAmount: 0.1

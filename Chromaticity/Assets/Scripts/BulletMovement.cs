@@ -6,6 +6,7 @@ using UnityEngine.Rendering;
 public class BulletMovement : MonoBehaviour
 {
     Rigidbody rb;
+    Collider c;
     [SerializeField] float speed;
     [SerializeField] float upTime;
     [SerializeField] float decayTime;
@@ -62,14 +63,15 @@ public class BulletMovement : MonoBehaviour
             }
         }
     }
-
-    public void Spawn(Vector3 position, Vector3 velocity, string tag)
+   
+    public void Spawn(Vector3 position, Vector3 velocity, string tag, int excludeLayer)
     {
         upVelocity = velocity;
         transform.position = position;
         targetTag = tag;
         gameObject.SetActive(true);
         rb = GetComponent<Rigidbody>();
+        c.excludeLayers = excludeLayer;
         Fire();
     }
 
@@ -91,8 +93,12 @@ public class BulletMovement : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    private void OnCollisionEnter(Collision collision)
+
+    private void OnTriggerEnter(Collider other)
     {
-        
+        if (other.gameObject.tag == "Enemy")
+        {
+            Debug.Log("hit");
+        }
     }
 }

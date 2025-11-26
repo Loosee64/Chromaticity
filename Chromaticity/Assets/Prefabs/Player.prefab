@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 3985036364374515056}
   - component: {fileID: 7574519977294457991}
   - component: {fileID: 551813438399405694}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -124,6 +124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a96716b76d1e69842ae3297b7751b96e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  worldCenter: {fileID: 0}
   moveSpeed: 6
   turnSpeed: 6
   move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -164,7 +165,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8628699123101130246}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Camera Position
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -198,9 +199,9 @@ GameObject:
   - component: {fileID: 2048125864099067486}
   - component: {fileID: 1939143395076723066}
   - component: {fileID: 3438503230123384599}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cylinder
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -290,7 +291,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5000001
   m_Height: 2
