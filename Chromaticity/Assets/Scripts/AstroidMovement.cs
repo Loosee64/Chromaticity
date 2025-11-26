@@ -14,10 +14,12 @@ public class AstroidMovement : MonoBehaviour
 
     public void Spawn(Vector3 pos, Vector3 dir)
     {
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
 
         transform.position = pos;
         direction = dir * speed;
-        transform.LookAt(direction);
+        transform.LookAt(transform.position + dir);
 
         gameObject.SetActive(true);
         StartCoroutine(Decay());
