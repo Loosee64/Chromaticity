@@ -43,8 +43,7 @@ public class EnemyShooting : MonoBehaviour
     {
         yield return new WaitForSeconds(fireRate);
         GameObject b = bullets.RequestObject();
-        b.SetActive(true);
-        b.GetComponent<BulletMovement>().Fire(transform.up);
+        b.GetComponent<BulletMovement>().Spawn(transform.position, transform.up, "Player");
         canShoot = true;
     }
 }

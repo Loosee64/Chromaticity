@@ -1,3 +1,5 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -5,37 +7,92 @@ public class BulletMovement : MonoBehaviour
 {
     Rigidbody rb;
     [SerializeField] float speed;
+    [SerializeField] float upTime;
+    [SerializeField] float decayTime;
 
     bool targeted;
     Vector3 target;
+    GameObject[] targets;
+    string targetTag;
+    Vector3 upVelocity;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+    }
+
+    private void OnEnable()
+    {
         targeted = false;
+        targets = GameObject.FindGameObjectsWithTag(targetTag);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (targeted)
+        if (!targeted)
         {
-
+            StartCoroutine(UpTimer());
+        }
+        else
+        {
+            MoveTowardsTarget();
         }
     }
 
-    public void SetTarget(Vector3 t)
+    void MoveTowardsTarget()
     {
-        target = t;
-        targeted = true;
+        target.Normalize();
+        target *= speed;
+
+        rb.linearVelocity = target;
     }
 
-    public void Fire(Vector3 up)
+    void FindTarget()
     {
-        if (rb == null)
+        Vector3 temp;
+        target = targets[0].transform.position;
+        foreach (GameObject go in targets)
         {
-            rb = GetComponent<Rigidbody>();
+            temp = go.transform.position - transform.position;
+            if (temp.sqrMagnitude < target.sqrMagnitude)
+            {
+                target = temp;
+                targeted = true;
+            }
         }
-        rb.linearVelocity = up * speed;
+    }
+
+    public void Spawn(Vector3 position, Vector3 velocity, string tag)
+    {
+        upVelocity = velocity;
+        transform.position = position;
+        targetTag = tag;
+        gameObject.SetActive(true);
+        rb = GetComponent<Rigidbody>();
+        Fire();
+    }
+
+    public void Fire()
+    {
+        rb.linearVelocity = upVelocity * speed;
+        StartCoroutine(Decay());
+    }
+
+    IEnumerator UpTimer()
+    {
+        yield return new WaitForSeconds(upTime);
+        FindTarget();
+    }
+
+    IEnumerator Decay()
+    {
+        yield return new WaitForSeconds(decayTime);
+        gameObject.SetActive(false);
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        
     }
 }

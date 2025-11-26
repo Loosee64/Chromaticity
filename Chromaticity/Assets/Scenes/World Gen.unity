@@ -1032,6 +1032,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 4159120472898147141, guid: 6904c351e5905224c959ef507a367f70, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 4759985557089447695, guid: 6904c351e5905224c959ef507a367f70, type: 3}
       propertyPath: m_LocalPosition.x
       value: 100
@@ -2212,7 +2216,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 619236403917309852, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
       propertyPath: fireRate
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 619236403917309852, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
       propertyPath: playerTransform

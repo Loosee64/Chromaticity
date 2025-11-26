@@ -14,8 +14,9 @@ GameObject:
   - component: {fileID: 4872292148093941112}
   - component: {fileID: 8284064682348847536}
   - component: {fileID: 2859590098134404288}
+  - component: {fileID: 6543975561926394842}
   m_Layer: 0
-  m_Name: EnemyBullet
+  m_Name: Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -123,6 +124,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 2
+  upTime: 2
+  decayTime: 10
 --- !u!54 &2859590098134404288
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -150,3 +153,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &6543975561926394842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4796227218341503330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 194f5ccc0cf047b41af92a9d1ee17952, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  breaking: 1
+  computeEditting: {fileID: 7200000, guid: aade72574ae0e364193e7758d14053f8, type: 3}
+  editRadius: 2.5
+  terraformAmount: 0.1
