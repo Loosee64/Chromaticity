@@ -8,6 +8,8 @@ public class CollisionTerraformer : Terraformer
     public float editRadius;
     Rigidbody rb;
 
+    public ParticleSystem explosion;
+
     public float terraformAmount = 0.1f;
 
     private void Awake()
@@ -36,6 +38,13 @@ public class CollisionTerraformer : Terraformer
 
     private void OnCollisionEnter(Collision collision)
     {
+        if (explosion != null)
+        {
+            explosion.transform.parent = null;
+            explosion.transform.position = transform.position;
+            explosion.Play();
+        }
+
         Edit();
         gameObject.SetActive(false);
     }
