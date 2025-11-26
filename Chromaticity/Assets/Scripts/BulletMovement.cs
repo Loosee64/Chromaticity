@@ -92,13 +92,4 @@ public class BulletMovement : MonoBehaviour
         yield return new WaitForSeconds(decayTime);
         gameObject.SetActive(false);
     }
-
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.tag == "Enemy")
-        {
-            Debug.Log("hit");
-        }
-    }
 }

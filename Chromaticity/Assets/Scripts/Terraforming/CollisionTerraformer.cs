@@ -11,6 +11,7 @@ public class CollisionTerraformer : Terraformer
     public ParticleSystem explosion;
 
     public float terraformAmount = 0.1f;
+    public int damage;
 
     private void Awake()
     {
@@ -43,6 +44,29 @@ public class CollisionTerraformer : Terraformer
             explosion.transform.parent = null;
             explosion.transform.position = transform.position;
             explosion.Play();
+        }
+
+        if (collision.collider.tag == "Player")
+        {
+            collision.collider.GetComponent<Health>().TakeDamage(damage);
+        }
+
+        Edit();
+        gameObject.SetActive(false);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (explosion != null)
+        {
+            explosion.transform.parent = null;
+            explosion.transform.position = transform.position;
+            explosion.Play();
+        }
+
+        if (other.tag == "Player")
+        {
+            other.GetComponent<Health>().TakeDamage(damage);
         }
 
         Edit();
