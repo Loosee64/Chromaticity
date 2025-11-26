@@ -4982,11 +4982,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 194f5ccc0cf047b41af92a9d1ee17952, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  breaking: 0
+  breaking: 1
   computeEditting: {fileID: 7200000, guid: aade72574ae0e364193e7758d14053f8, type: 3}
   editRadius: 5
   explosion: {fileID: 5126129250356644965}
   terraformAmount: 1
+  damage: 0
 --- !u!54 &3172323347023079100
 Rigidbody:
   m_ObjectHideFlags: 0

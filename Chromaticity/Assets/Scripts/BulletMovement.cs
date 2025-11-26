@@ -90,9 +90,4 @@ public class BulletMovement : MonoBehaviour
         yield return new WaitForSeconds(decayTime);
         gameObject.SetActive(false);
     }
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        
-    }
 }
