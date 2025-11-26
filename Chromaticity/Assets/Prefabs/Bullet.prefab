@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4447465421518106781}
   - component: {fileID: 4872292148093941112}
   - component: {fileID: 2859590098134404288}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145,21 +145,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8284064682348847536
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4796227218341503330}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8fca6cc1a0066146a696520e63c98f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 20
-  upTime: 0.5
-  decayTime: 10
 --- !u!54 &2859590098134404288
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -198,6 +183,10 @@ PrefabInstance:
     - target: {fileID: 902249760893340761, guid: eef425720d31deb4286512b58d2ce357, type: 3}
       propertyPath: m_Name
       value: Explosion
+      objectReference: {fileID: 0}
+    - target: {fileID: 902249760893340761, guid: eef425720d31deb4286512b58d2ce357, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6402363473299792012, guid: eef425720d31deb4286512b58d2ce357, type: 3}
       propertyPath: m_LocalPosition.x
@@ -254,14 +243,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6402363473299792012, guid: eef425720d31deb4286512b58d2ce357, type: 3}
   m_PrefabInstance: {fileID: 133544284394450198}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4796227218341503330}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 194f5ccc0cf047b41af92a9d1ee17952, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  breaking: 1
-  computeEditting: {fileID: 7200000, guid: aade72574ae0e364193e7758d14053f8, type: 3}
-  editRadius: 2.5
-  explosion: {fileID: 0}
-  terraformAmount: 0.1

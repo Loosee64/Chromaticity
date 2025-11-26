@@ -71,7 +71,8 @@ public class BulletMovement : MonoBehaviour
         targetTag = tag;
         gameObject.SetActive(true);
         rb = GetComponent<Rigidbody>();
-        c.excludeLayers = excludeLayer;
+        c = GetComponent<Collider>();
+        //c.excludeLayers = excludeLayer;
         Fire();
     }
 
