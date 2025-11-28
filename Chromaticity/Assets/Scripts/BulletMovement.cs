@@ -83,14 +83,16 @@ public class BulletMovement : MonoBehaviour
         gameObject.SetActive(true);
         rb = GetComponent<Rigidbody>();
         c = GetComponent<Collider>();
-        //c.excludeLayers = excludeLayer;
         Fire();
     }
 
     public void Fire()
     {
-        rb.linearVelocity = upVelocity * speed;
-        StartCoroutine(Decay());
+        if (targets.Length > 0)
+        {
+            rb.linearVelocity = upVelocity * speed;
+            StartCoroutine(Decay());
+        }
     }
 
     IEnumerator Decay()
