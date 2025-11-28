@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2335498359347574371}
   - component: {fileID: 619236403917309852}
   - component: {fileID: 1139041774587810780}
+  - component: {fileID: 7386043503738451222}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
@@ -184,3 +185,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objPrefab: {fileID: 4796227218341503330, guid: 81f9d55e013b77e4686130387e684b7c, type: 3}
   poolSize: 5
+--- !u!114 &7386043503738451222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359090202943750139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eddcda8ac8812548b1ff9b18ca57d23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lives: 0
+  respawnTime: 0
+  maxHealth: 1
+  invincibleTime: 0

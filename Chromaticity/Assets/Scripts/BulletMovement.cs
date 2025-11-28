@@ -10,6 +10,7 @@ public class BulletMovement : MonoBehaviour
     [SerializeField] float speed;
     [SerializeField] float upTime;
     [SerializeField] float decayTime;
+    [SerializeField] bool homing;
 
     bool targeted;
     Vector3 target;
@@ -37,6 +38,10 @@ public class BulletMovement : MonoBehaviour
         }
         else
         {
+            if (homing)
+            {
+                FindTarget();
+            }
             MoveTowardsTarget();
         }
     }
