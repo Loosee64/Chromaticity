@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bullet Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 4796227218341503330, guid: 81f9d55e013b77e4686130387e684b7c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4872292148093941112, guid: 81f9d55e013b77e4686130387e684b7c, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
       value: 136
@@ -57,7 +61,15 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6543975561926394842, guid: 81f9d55e013b77e4686130387e684b7c, type: 3}
-      propertyPath: breaking
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8284064682348847536, guid: 81f9d55e013b77e4686130387e684b7c, type: 3}
+      propertyPath: speed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8284064682348847536, guid: 81f9d55e013b77e4686130387e684b7c, type: 3}
+      propertyPath: homing
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []

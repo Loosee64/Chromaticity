@@ -41,12 +41,13 @@ public class CollisionTerraformer : Terraformer
     {
         if (explosion != null)
         {
+            explosion.gameObject.SetActive(true);
             explosion.transform.parent = null;
             explosion.transform.position = transform.position;
             explosion.Play();
         }
 
-        if (collision.collider.tag == "Player")
+        if (collision.collider.tag == "Player" || collision.collider.tag == "Enemy")
         {
             collision.collider.GetComponent<Health>().TakeDamage(damage);
         }
@@ -64,7 +65,7 @@ public class CollisionTerraformer : Terraformer
             explosion.Play();
         }
 
-        if (other.tag == "Player")
+        if (other.tag == "Player" || other.tag == "Enemy")
         {
             other.GetComponent<Health>().TakeDamage(damage);
         }

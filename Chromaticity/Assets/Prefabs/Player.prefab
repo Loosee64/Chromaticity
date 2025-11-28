@@ -15,7 +15,8 @@ GameObject:
   - component: {fileID: 7574519977294457991}
   - component: {fileID: 551813438399405694}
   - component: {fileID: 3678246349405194417}
-  - component: {fileID: 1136760382419903795}
+  - component: {fileID: 1643708619098172147}
+  - component: {fileID: 4933677380023862625}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -174,7 +175,7 @@ MonoBehaviour:
   respawnTime: 1
   maxHealth: 100
   invincibleTime: 0.1
---- !u!114 &1136760382419903795
+--- !u!114 &1643708619098172147
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -183,13 +184,25 @@ MonoBehaviour:
   m_GameObject: {fileID: 4159120472898147141}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3eddcda8ac8812548b1ff9b18ca57d23, type: 3}
+  m_Script: {fileID: 11500000, guid: ef151894e6b573948917b512e1bd53a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lives: 1
-  respawnTime: 1
-  maxHealth: 100
-  invincibleTime: 10
+  shoot: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  fireRate: 1
+--- !u!114 &4933677380023862625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4159120472898147141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e64ab4a2d126e8148bccb2cfad0c6e03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objPrefab: {fileID: 5289669167605670980, guid: bef4cfd7b24ac804a8574e066644a565, type: 3}
+  poolSize: 10
 --- !u!1 &5465018244441489508
 GameObject:
   m_ObjectHideFlags: 0

@@ -2377,7 +2377,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 619236403917309852, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
       propertyPath: fireRate
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 619236403917309852, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
       propertyPath: playerTransform
@@ -2385,7 +2385,7 @@ PrefabInstance:
       objectReference: {fileID: 1103020759}
     - target: {fileID: 1139041774587810780, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
       propertyPath: poolSize
-      value: 500
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1301654916658270551, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
       propertyPath: worldCenter
