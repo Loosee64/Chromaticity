@@ -10,12 +10,14 @@ public class BulletMovement : MonoBehaviour
     [SerializeField] float speed;
     [SerializeField] float upTime;
     [SerializeField] float decayTime;
+    [SerializeField] float upHeight;
 
     bool targeted;
     Vector3 target;
     GameObject[] targets;
     string targetTag;
     Vector3 upVelocity;
+    Vector3 spawnPosition;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,7 +35,10 @@ public class BulletMovement : MonoBehaviour
     {
         if (!targeted)
         {
-            StartCoroutine(UpTimer());
+            if (upHeight <= Vector3.Distance(spawnPosition, transform.position))
+            {
+                FindTarget();
+            }
         }
         else
         {
@@ -67,6 +72,7 @@ public class BulletMovement : MonoBehaviour
     public void Spawn(Vector3 position, Vector3 velocity, string tag, int excludeLayer)
     {
         upVelocity = velocity;
+        spawnPosition = position;
         transform.position = position;
         targetTag = tag;
         gameObject.SetActive(true);
@@ -80,12 +86,6 @@ public class BulletMovement : MonoBehaviour
     {
         rb.linearVelocity = upVelocity * speed;
         StartCoroutine(Decay());
-    }
-
-    IEnumerator UpTimer()
-    {
-        yield return new WaitForSeconds(upTime);
-        FindTarget();
     }
 
     IEnumerator Decay()

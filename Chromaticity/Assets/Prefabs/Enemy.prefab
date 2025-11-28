@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 2335498359347574371}
   - component: {fileID: 619236403917309852}
   - component: {fileID: 1139041774587810780}
+  - component: {fileID: 4581941082603648818}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
@@ -35,7 +36,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 7469394844093917282}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6813301748544129754
@@ -127,6 +129,7 @@ MonoBehaviour:
   speed: 2
   worldCenter: {fileID: 0}
   minDistance: 10
+  pickupPrefab: {fileID: 0}
   playerTransform: {fileID: 0}
 --- !u!54 &2335498359347574371
 Rigidbody:
@@ -184,3 +187,81 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objPrefab: {fileID: 4796227218341503330, guid: 81f9d55e013b77e4686130387e684b7c, type: 3}
   poolSize: 5
+--- !u!114 &4581941082603648818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359090202943750139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eddcda8ac8812548b1ff9b18ca57d23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lives: 1
+  respawnTime: 0
+  maxHealth: 5
+  invincibleTime: 0
+--- !u!1001 &6963088272036734740
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 16572750584480693}
+    m_Modifications:
+    - target: {fileID: 507012219685965686, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 106.22496
+      objectReference: {fileID: 0}
+    - target: {fileID: 507012219685965686, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 184.27367
+      objectReference: {fileID: 0}
+    - target: {fileID: 507012219685965686, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 96.82755
+      objectReference: {fileID: 0}
+    - target: {fileID: 507012219685965686, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 507012219685965686, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 507012219685965686, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 507012219685965686, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 507012219685965686, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 507012219685965686, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 507012219685965686, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8482510803876442442, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+      propertyPath: m_Name
+      value: PickupManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+--- !u!4 &7469394844093917282 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 507012219685965686, guid: f2b68dd3c51bfae43913a8f9026b348a, type: 3}
+  m_PrefabInstance: {fileID: 6963088272036734740}
+  m_PrefabAsset: {fileID: 0}

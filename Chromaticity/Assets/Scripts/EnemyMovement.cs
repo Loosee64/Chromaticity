@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +9,7 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float speed;
     [SerializeField] Transform worldCenter;
     [SerializeField] float minDistance;
+    [SerializeField] GameObject pickupPrefab;
 
     private Vector3 hitNormal;
 
