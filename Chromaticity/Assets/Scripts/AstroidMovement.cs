@@ -6,6 +6,7 @@ public class AstroidMovement : MonoBehaviour
     Rigidbody rb;
     Vector3 direction;
     public float speed;
+    bool spawned = false;
 
     private void Awake()
     {
@@ -14,6 +15,8 @@ public class AstroidMovement : MonoBehaviour
 
     public void Spawn(Vector3 pos, Vector3 dir)
     {
+        spawned = true;
+
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
@@ -35,5 +38,10 @@ public class AstroidMovement : MonoBehaviour
         yield return new WaitForSeconds(10);
 
         gameObject.SetActive(false);
+    }
+
+    public bool isSpawned()
+    {
+        return spawned;
     }
 }

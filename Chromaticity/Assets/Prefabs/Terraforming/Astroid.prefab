@@ -4932,6 +4932,7 @@ GameObject:
   - component: {fileID: 2577305250466903990}
   - component: {fileID: 3172323347023079100}
   - component: {fileID: 6922567367883006820}
+  - component: {fileID: -2198467405584083300}
   m_Layer: 0
   m_Name: Astroid
   m_TagString: Untagged
@@ -5036,6 +5037,19 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &-2198467405584083300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7528651057072262909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e950b51091de74d4eb15b1db6db0e1b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyPrefab: {fileID: 1359090202943750139, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
 --- !u!1001 &324917197979923728
 PrefabInstance:
   m_ObjectHideFlags: 0

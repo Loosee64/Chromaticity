@@ -23,7 +23,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &16572750584480693
 Transform:
   m_ObjectHideFlags: 0
@@ -126,11 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d82b2355c6bc01a40b4d1d81113fa43b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 2
-  worldCenter: {fileID: 0}
-  minDistance: 10
-  pickupPrefab: {fileID: 0}
-  playerTransform: {fileID: 0}
+  enemyStats: {fileID: 11400000, guid: b5b35401c74f0754b8c9357d0a939c99, type: 2}
 --- !u!54 &2335498359347574371
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -170,9 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b10b33b8ab7ad74484f01fb5a236d6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerTransform: {fileID: 0}
-  range: 15
-  fireRate: 0
+  enemyStats: {fileID: 11400000, guid: b5b35401c74f0754b8c9357d0a939c99, type: 2}
 --- !u!114 &1139041774587810780
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -6,19 +6,26 @@ public class EnemyMovement : MonoBehaviour
 {
     private Rigidbody rb;
     private Vector3 velocity;
-    [SerializeField] private float speed;
-    [SerializeField] Transform worldCenter;
-    [SerializeField] float minDistance;
-    [SerializeField] GameObject pickupPrefab;
+    Transform worldCenter;
+    [SerializeField] EnemyStats enemyStats;
 
     private Vector3 hitNormal;
 
-    [SerializeField] Transform playerTransform;
+    Transform playerTransform;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
+        worldCenter = GameObject.FindGameObjectWithTag("WorldCentre").transform;
+    }
+
+    public void Spawn(Vector3 position, Quaternion rotation)
+    {
+        transform.position = position;
+        transform.rotation = rotation;
+        gameObject.SetActive(true);
     }
 
     // Update is called once per frame
@@ -47,7 +54,7 @@ public class EnemyMovement : MonoBehaviour
 
         float magnitude = distance.sqrMagnitude;
 
-        if (minDistance < magnitude)
+        if (enemyStats.minDistance < magnitude && magnitude < enemyStats.maxDistance)
         {
             Vector3 finalPosition = rb.position;
             Vector3 forwardMovement = playerTransform.position - transform.position;
