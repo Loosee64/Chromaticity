@@ -2,9 +2,9 @@ using UnityEngine;
 
 static public class ShopManager
 {
-    static int redCount = 0;
-    static int greenCount = 0;
-    static int blueCount = 0;
+    public static int redCount = 0;
+    public static int greenCount = 0;
+    public static int blueCount = 0;
 
     static public void IncreaseScrap(ColourType type)
     {
