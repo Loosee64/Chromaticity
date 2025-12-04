@@ -12,6 +12,7 @@ public class Pickup : MonoBehaviour
     [SerializeField] Transform playerTransform;
     ColourType colourType;
     Rigidbody rb;
+    Material material;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,6 +23,7 @@ public class Pickup : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
+        material = GetComponent<MeshRenderer>().material;
 
         int randType = Random.Range(0, 2);
 
@@ -34,17 +36,20 @@ public class Pickup : MonoBehaviour
         TrackPlayer();
     }
 
-    public void Spawn(ColourType type, Vector3 position)
+    public void Spawn(Vector3 position)
     {
-        colourType = type;
+        colourType = (ColourType)Random.Range(0, 2);
 
         switch(colourType)
         {
             case ColourType.RED:
+                material.SetColor("_PrimaryColour", Color.red);
                 break;
             case ColourType.GREEN:
+                material.SetColor("_PrimaryColour", Color.green);
                 break;
             case ColourType.BLUE:
+                material.SetColor("_PrimaryColour", Color.blue);
                 break;
         }
 

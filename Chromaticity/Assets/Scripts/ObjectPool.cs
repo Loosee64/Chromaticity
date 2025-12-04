@@ -15,6 +15,11 @@ public class ObjectPool : MonoBehaviour
         }
     }
 
+    public void SetPrefab(GameObject prefab)
+    {
+        objPrefab = prefab;
+    }
+
     public bool IsEmpty()
     {
         return objPool.Count <= 0;

@@ -86,6 +86,13 @@ public class BulletMovement : MonoBehaviour
         Fire();
     }
 
+    public void ApplyStatChanges(Powerup t_changes)
+    {
+        CollisionTerraformer collisionTerra = GetComponent<CollisionTerraformer>();
+        collisionTerra.damage += t_changes.damageChange;
+        collisionTerra.editRadius += t_changes.destructionChange;
+    }
+
     public void Fire()
     {
         if (targets.Length > 0)

@@ -5049,7 +5049,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e950b51091de74d4eb15b1db6db0e1b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPrefab: {fileID: 1359090202943750139, guid: 962c9a9ea91edfb41a51f9aa9e93d833, type: 3}
+  enemyPrefab: {fileID: 3234387880546039836, guid: 5b7f7744121732a45b414fe68edf20c1, type: 3}
 --- !u!1001 &324917197979923728
 PrefabInstance:
   m_ObjectHideFlags: 0

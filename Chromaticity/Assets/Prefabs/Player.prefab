@@ -19,6 +19,9 @@ GameObject:
   - component: {fileID: 4933677380023862625}
   - component: {fileID: 3745239241212233479}
   - component: {fileID: 8841268066670909095}
+  - component: {fileID: 5796511083478190632}
+  - component: {fileID: 7709483040844378028}
+  - component: {fileID: 8756794792243442469}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -74,7 +77,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: cd7b5fc23580f71418bb69fcfad3a9d0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -233,6 +236,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   objPrefab: {fileID: 5289669167605670980, guid: bef4cfd7b24ac804a8574e066644a565, type: 3}
   poolSize: 50
+--- !u!114 &5796511083478190632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4159120472898147141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef151894e6b573948917b512e1bd53a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shoot: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  fireRate: 2
+--- !u!114 &7709483040844378028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4159120472898147141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e64ab4a2d126e8148bccb2cfad0c6e03, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objPrefab: {fileID: 5289669167605670980, guid: bef4cfd7b24ac804a8574e066644a565, type: 3}
+  poolSize: 50
+--- !u!114 &8756794792243442469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4159120472898147141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46d0e3d18f3ea0646aa52a35ac91c405, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthText: {fileID: 0}
+  redScrapText: {fileID: 0}
+  greenScrapText: {fileID: 0}
+  blueScrapText: {fileID: 0}
 --- !u!1 &5465018244441489508
 GameObject:
   m_ObjectHideFlags: 0
@@ -329,7 +376,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: cd7b5fc23580f71418bb69fcfad3a9d0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

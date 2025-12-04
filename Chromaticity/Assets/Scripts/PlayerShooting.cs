@@ -8,6 +8,8 @@ public class PlayerShooting : MonoBehaviour
     [Header("Variables")]
     [SerializeField] InputActionReference shoot;
 
+    PowerupManager powerupManager;
+
     bool canShoot;
 
     [Header("Stats")]
@@ -17,6 +19,7 @@ public class PlayerShooting : MonoBehaviour
     void Start()
     {
         bullets = GetComponent<ObjectPool>();
+        powerupManager = GetComponent<PowerupManager>();
         canShoot = true;
     }
 
@@ -31,10 +34,17 @@ public class PlayerShooting : MonoBehaviour
         }
     }
 
+    public void ChangeFirerateChange(float t_change)
+    {
+        fireRate += t_change;
+    }
+
     void FireBullet()
     {
         GameObject b = bullets.RequestObject();
-        b.GetComponent<BulletMovement>().Spawn(transform.position, transform.up, "Enemy", 3);
+        BulletMovement bulletScript = b.GetComponent<BulletMovement>();
+        bulletScript.Spawn(transform.position, transform.up, "Enemy", 3);
+        bulletScript.ApplyStatChanges(powerupManager.currentStatChanges);
     }
 
     IEnumerator Cooldown()

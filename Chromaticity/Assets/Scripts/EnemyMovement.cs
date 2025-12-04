@@ -54,17 +54,16 @@ public class EnemyMovement : MonoBehaviour
 
         float magnitude = distance.sqrMagnitude;
 
+        Vector3 finalPosition = rb.position;
+        finalRotation *= Quaternion.Euler(0f, 0f, 0f);
+
         if (enemyStats.minDistance < magnitude && magnitude < enemyStats.maxDistance)
         {
-            Vector3 finalPosition = rb.position;
             Vector3 forwardMovement = playerTransform.position - transform.position;
             finalPosition += forwardMovement * Time.fixedDeltaTime;
-
-            finalRotation *= Quaternion.Euler(0f, 0f, 0f);
-
-            rb.MovePosition(finalPosition);
-            rb.MoveRotation(finalRotation);
         }
+        rb.MovePosition(finalPosition);
+        rb.MoveRotation(finalRotation);
         
     }
 
