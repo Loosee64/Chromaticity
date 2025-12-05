@@ -7,9 +7,9 @@ public class EnemySpawning : MonoBehaviour
     int enemyChance;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void OnEnable()
     {
-        enemyChance = Random.Range(0, 5);
+        enemyChance = Random.Range(0, 1);
         if (enemyChance == 0)
         {
             enemy = Instantiate(enemyPrefab);
@@ -23,6 +23,7 @@ public class EnemySpawning : MonoBehaviour
             if (transform.gameObject.GetComponent<AstroidMovement>().isSpawned())
             {
                 Debug.Log("Spawn Enemy");
+                enemy.SetActive(true);
                 enemy.GetComponent<EnemyMovement>().Spawn(transform.position, transform.rotation);
             }
         }

@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 5796511083478190632}
   - component: {fileID: 7709483040844378028}
   - component: {fileID: 8756794792243442469}
+  - component: {fileID: 921938616059098455}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -280,6 +281,19 @@ MonoBehaviour:
   redScrapText: {fileID: 0}
   greenScrapText: {fileID: 0}
   blueScrapText: {fileID: 0}
+--- !u!114 &921938616059098455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4159120472898147141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf108e0b83805b046a34aebbacd19ffb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentStatChanges: {fileID: 0}
 --- !u!1 &5465018244441489508
 GameObject:
   m_ObjectHideFlags: 0

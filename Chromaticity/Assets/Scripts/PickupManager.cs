@@ -29,8 +29,8 @@ public class PickupManager : MonoBehaviour
                 GameObject p = pickups.RequestObject();
                 if (p.activeSelf == false)
                 {
-                    p.GetComponent<Pickup>().Spawn(transform.position);
                     p.gameObject.SetActive(true);
+                    p.GetComponent<Pickup>().Spawn(transform.position);
                 }
             }
         }

@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,19 +11,22 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] EnemyStats enemyStats;
 
     private Vector3 hitNormal;
+    Health health;
 
     Transform playerTransform;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void OnEnable()
     {
         rb = GetComponent<Rigidbody>();
+        health = GetComponent<Health>();
         playerTransform = GameObject.FindGameObjectWithTag("Player").transform;
         worldCenter = GameObject.FindGameObjectWithTag("WorldCentre").transform;
     }
 
     public void Spawn(Vector3 position, Quaternion rotation)
     {
+        health.Heal(1);
         transform.position = position;
         transform.rotation = rotation;
         gameObject.SetActive(true);
@@ -55,15 +59,16 @@ public class EnemyMovement : MonoBehaviour
         float magnitude = distance.sqrMagnitude;
 
         Vector3 finalPosition = rb.position;
-        finalRotation *= Quaternion.Euler(0f, 0f, 0f);
 
-        if (enemyStats.minDistance < magnitude && magnitude < enemyStats.maxDistance)
+
+        if (enemyStats.minDistance < magnitude)
         {
             Vector3 forwardMovement = playerTransform.position - transform.position;
-            finalPosition += forwardMovement * Time.fixedDeltaTime;
+            Vector3 velocityTemp = forwardMovement * Time.fixedDeltaTime;
+            //Debug.Log(velocityTemp);
+            //rb.linearVelocity = Vector3.Normalize(velocityTemp);
+            rb.MoveRotation(finalRotation);
         }
-        rb.MovePosition(finalPosition);
-        rb.MoveRotation(finalRotation);
         
     }
 

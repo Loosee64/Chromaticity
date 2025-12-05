@@ -2,12 +2,13 @@ using UnityEngine;
 
 public class PowerupManager : MonoBehaviour
 {
-    public Powerup currentStatChanges = new Powerup();
+    public Powerup currentStatChanges;
     PlayerShooting playerShooting;
 
     private void Start()
     {
         playerShooting = GetComponent<PlayerShooting>();
+        currentStatChanges = ScriptableObject.CreateInstance<Powerup>();
     }
 
     public void AddPowerup(Powerup t_addedPowerUp)
