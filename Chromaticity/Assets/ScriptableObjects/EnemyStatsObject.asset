@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   range: 15
   fireRate: 0
-  speed: 2
+  speed: 3
   minDistance: 10
   maxDistance: 3000
   pickupPrefab: {fileID: 1404623042114408842, guid: 204ff707dcb42874d893b5ab57ae88d1, type: 3}

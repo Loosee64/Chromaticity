@@ -5,8 +5,6 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     bool alive = true;
-    public int lives = 0;
-    public float respawnTime;
     public int maxHealth;
     private int health;
 
@@ -21,7 +19,6 @@ public class Health : MonoBehaviour
 
     public bool IsAlive() { return alive; }
 
-    public int GetLives() { return lives; }
     public int GetHealth() { return health; }
     public void TakeDamage(int damage)
     {
@@ -31,20 +28,11 @@ public class Health : MonoBehaviour
             health -= damage;
             StartCoroutine(InvincibilityTimer());
 
-            if (health < 0)
+            if (health <= 0)
             {
                 alive = false;
-                lives--;
-
-                if (lives > 0)
-                {
-                    StartCoroutine(Respawn());
-                }
-                else
-                {
-                    alive = false;
-                    gameObject.SetActive(false);
-                }
+                GetComponentInChildren<PickupManager>()?.SpawnPickups();
+                gameObject.SetActive(false);
             }
         }
     }
@@ -60,25 +48,6 @@ public class Health : MonoBehaviour
 
         yield return new WaitForSeconds(invincibleTime);
 
-        canTakeDamage = true;
-    }
-
-    IEnumerator Respawn()
-    {
-        MeshRenderer mesh = GetComponentInChildren<MeshRenderer>();
-        mesh.gameObject.SetActive(false);
-        yield return new WaitForSeconds(respawnTime);
-
-        health = maxHealth;
-        alive = true;
-        canTakeDamage = true;
-        mesh.gameObject.SetActive(true);
-    }
-
-    public void AllowDamage()
-    {
-        lives = 0;
-        alive = true;
         canTakeDamage = true;
     }
 }

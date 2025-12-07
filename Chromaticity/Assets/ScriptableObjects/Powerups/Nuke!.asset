@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d75b24b38bd84ef40bd6bdc512e795f8, type: 3}
-  m_Name: BasicDmgUp
+  m_Name: Nuke!
   m_EditorClassIdentifier: 
-  redCost: 1
+  redCost: 99
   greenCost: 0
-  blueCost: 0
-  damageChange: 1
-  firerateChange: 0
-  destructionChange: 0
+  blueCost: 99
+  damageChange: 100
+  firerateChange: 10
+  destructionChange: 1000

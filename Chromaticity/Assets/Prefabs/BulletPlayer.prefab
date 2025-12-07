@@ -68,6 +68,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6543975561926394842, guid: 81f9d55e013b77e4686130387e684b7c, type: 3}
+      propertyPath: editRadius
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8284064682348847536, guid: 81f9d55e013b77e4686130387e684b7c, type: 3}
       propertyPath: speed
       value: 15

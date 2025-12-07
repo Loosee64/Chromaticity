@@ -8,6 +8,6 @@ public class Powerup : ScriptableObject
     public int blueCost = 0;
 
     public int damageChange = 0;
-    public int firerateChange = 0;
+    public float firerateChange = 0;
     public int destructionChange = 0;
 }

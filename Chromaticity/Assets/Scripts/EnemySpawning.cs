@@ -22,7 +22,6 @@ public class EnemySpawning : MonoBehaviour
         {
             if (transform.gameObject.GetComponent<AstroidMovement>().isSpawned())
             {
-                Debug.Log("Spawn Enemy");
                 enemy.SetActive(true);
                 enemy.GetComponent<EnemyMovement>().Spawn(transform.position, transform.rotation);
             }

@@ -9,6 +9,7 @@ public enum ColourType
 
 public class Pickup : MonoBehaviour
 {
+    public int speed = 5;
     [SerializeField] Transform playerTransform;
     ColourType colourType;
     Rigidbody rb;
@@ -38,7 +39,7 @@ public class Pickup : MonoBehaviour
 
     public void Spawn(Vector3 position)
     {
-        colourType = (ColourType)Random.Range(0, 2);
+        colourType = (ColourType)Random.Range(0, 3);
 
         switch(colourType)
         {
@@ -53,14 +54,17 @@ public class Pickup : MonoBehaviour
                 break;
         }
 
+        Debug.Log("Spawned pickup");
+        transform.parent = null;
+        gameObject.SetActive(true);
         transform.position = position;
     }
 
     void TrackPlayer()
     {
-        Vector3 velocity = playerTransform.position - transform.position;
+        Vector3 velocity = (playerTransform.position - transform.position).normalized;
 
-        rb.linearVelocity = velocity;
+        rb.linearVelocity = velocity * speed;
     }
 
     private void OnTriggerEnter(Collider other)

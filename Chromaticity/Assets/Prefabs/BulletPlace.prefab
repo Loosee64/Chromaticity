@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: breaking
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3041919506899467372, guid: 9dbf6826718c14a459ee259dd2fb4f18, type: 3}
+      propertyPath: editRadius
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 3632242747322736340, guid: 9dbf6826718c14a459ee259dd2fb4f18, type: 3}
       propertyPath: m_Name
       value: BulletPlace

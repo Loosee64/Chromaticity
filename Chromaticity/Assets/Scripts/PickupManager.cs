@@ -21,17 +21,17 @@ public class PickupManager : MonoBehaviour
         {
             gameObject.SetActive(false);
         }
+    }
 
-        if (!parentHealthRef.IsAlive())
+    public void SpawnPickups()
+    {
+        for (int i = 0; i < pickups.poolSize; i++)
         {
-            for (int i = 0; i < pickups.poolSize; i++)
+            GameObject p = pickups.RequestObject();
+            if (p.activeSelf == false)
             {
-                GameObject p = pickups.RequestObject();
-                if (p.activeSelf == false)
-                {
-                    p.gameObject.SetActive(true);
-                    p.GetComponent<Pickup>().Spawn(transform.position);
-                }
+                p.gameObject.SetActive(true);
+                p.GetComponent<Pickup>().Spawn(transform.position);
             }
         }
     }

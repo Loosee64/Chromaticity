@@ -66,7 +66,7 @@ public class EnemyMovement : MonoBehaviour
             Vector3 forwardMovement = playerTransform.position - transform.position;
             Vector3 velocityTemp = forwardMovement * Time.fixedDeltaTime;
             //Debug.Log(velocityTemp);
-            //rb.linearVelocity = Vector3.Normalize(velocityTemp);
+            rb.linearVelocity = Vector3.Normalize(velocityTemp) * enemyStats.speed;
             rb.MoveRotation(finalRotation);
         }
         
