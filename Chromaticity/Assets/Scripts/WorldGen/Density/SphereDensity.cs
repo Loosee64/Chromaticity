@@ -24,6 +24,20 @@ public class SphereDensity : DensityGenerator
 
     public Vector4 shaderParams;
 
+    [SerializeField] WorldGen worldGenInfo;
+
+    private void Start()
+    {
+        numOctaves = worldGenInfo.numOctaves;
+        lacunarity = worldGenInfo.lacunarity;
+        persistence = worldGenInfo.persistence;
+        noiseScale = worldGenInfo.noiseScale;
+        noiseWeight = worldGenInfo.noiseWeight;
+        weightMultiplier = worldGenInfo.weightMultiplier;
+        mountianFrequency = worldGenInfo.mountianFrequency;
+        mountianHeight = worldGenInfo.mountianHeight;
+    }
+
     public override ComputeBuffer Generate(ComputeBuffer pointsBuffer, int numPointsPerAxis, float boundsSize, Vector3 worldBounds, Vector3 centre, Vector3 offset, float spacing)
     {
         buffersToRelease = new List<ComputeBuffer>();
